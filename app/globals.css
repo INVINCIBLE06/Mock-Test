@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f5;
+  --surface: #ffffff;
+  --surface-muted: #f1f1ee;
+  --foreground: #121214;
+  --muted-foreground: #63625c;
+  --subtle-foreground: #8c8a84;
+  --border-color: rgba(17, 17, 19, 0.09);
+  --border-strong: rgba(17, 17, 19, 0.16);
+
+  --brand: #2f5fd1;
+  --brand-dark: #1f49ab;
+  --accent: #7c4fe0;
+
+  --good: #0ca30c;
+  --good-soft: #e3f6e3;
+  --warn: #b97800;
+  --warn-soft: #fbedd3;
+  --critical: #d2393d;
+  --critical-soft: #fbe3e3;
+  --info-soft: #e4ecfc;
+
+  /* Categorical palette for progress charts — matches the subject icon colors used elsewhere,
+     validated together (incl. the dark-mode-only shift below) via the dataviz skill's validator. */
+  --chart-english: #2f5fd1;
+  --chart-maths: #0ca3a3;
+  --chart-reasoning: #7c4fe0;
+  --chart-ga: #d2771f;
+  --chart-it_officer: #4f46e5;
+}
+
+/* Dark values apply automatically from OS preference (media query) — unless the
+   user has explicitly picked a theme via the toggle, in which case the
+   `data-theme` attribute on <html> wins either direction. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0a0b0d;
+    --surface: #15171c;
+    --surface-muted: #1d2026;
+    --foreground: #f2f2f0;
+    --muted-foreground: #a7a59f;
+    --subtle-foreground: #76746e;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+
+    --brand: #6690f2;
+    --brand-dark: #4973e3;
+    --accent: #a48cf2;
+
+    --good: #2fcb57;
+    --good-soft: rgba(47, 203, 87, 0.14);
+    --warn: #e7b23a;
+    --warn-soft: rgba(231, 178, 58, 0.14);
+    --critical: #f0696c;
+    --critical-soft: rgba(240, 105, 108, 0.14);
+    --info-soft: rgba(102, 144, 242, 0.14);
+
+    /* Only this one series needed a dark-mode shift — the others still clear 3:1 contrast
+       against the dark surface unchanged; re-validated as a set via the dataviz validator. */
+    --chart-it_officer: #8183f4;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0b0d;
+  --surface: #15171c;
+  --surface-muted: #1d2026;
+  --foreground: #f2f2f0;
+  --muted-foreground: #a7a59f;
+  --subtle-foreground: #76746e;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --brand: #6690f2;
+  --brand-dark: #4973e3;
+  --accent: #a48cf2;
+
+  --good: #2fcb57;
+  --good-soft: rgba(47, 203, 87, 0.14);
+  --warn: #e7b23a;
+  --warn-soft: rgba(231, 178, 58, 0.14);
+  --critical: #f0696c;
+  --critical-soft: rgba(240, 105, 108, 0.14);
+  --info-soft: rgba(102, 144, 242, 0.14);
+  --chart-it_officer: #8183f4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border-color);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-critical: var(--critical);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border-color);
+}
+
+html {
+  color-scheme: light dark;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--brand);
+  color: white;
+}
+
+/* Reusable component layer — keeps every screen visually consistent without
+   repeating long utility strings. Plain CSS (not @apply chains) so it behaves
+   predictably across Tailwind v4's build. */
+@layer components {
+  .card {
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(17, 17, 19, 0.04);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: all 150ms ease;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8125rem;
+    border-radius: 0.625rem;
+  }
+
+  .btn-primary {
+    color: white;
+    background-image: linear-gradient(135deg, var(--brand), var(--accent));
+    box-shadow: 0 1px 3px rgba(17, 17, 19, 0.15);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--brand) 55%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--surface-muted);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
+  }
+  .btn-secondary:hover {
+    background: var(--border-color);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted-foreground);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-muted);
+    color: var(--foreground);
+  }
+
+  .btn-danger-soft {
+    background: var(--critical-soft);
+    color: var(--critical);
+  }
+  .btn-danger-soft:hover {
+    filter: brightness(0.96);
+  }
+
+  .input-field {
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    background: var(--surface);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    outline: none;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .input-field:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--subtle-foreground);
+  }
+
+  /* Staggered entrance for list/grid items — apply `.fade-in-up` plus an inline
+     `--stagger-index` custom property per item; respects reduced-motion. */
+  .fade-in-up {
+    animation: fade-in-up 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--stagger-index, 0) * 55ms);
+  }
+
+  .flame-pulse {
+    animation: flame-pulse 2.2s ease-in-out infinite;
+  }
+
+  .option-select-pulse {
+    animation: option-select-pulse 320ms ease-out;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flame-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--warn) 60%, transparent));
+  }
+}
+
+@keyframes option-select-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .flame-pulse,
+  .option-select-pulse {
+    animation: none !important;
+  }
+}
